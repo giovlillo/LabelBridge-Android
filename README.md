@@ -6,6 +6,9 @@
 
 **Etichette GLS su Zebra in rete e distinte A4, direttamente dal tablet.**
 
+> [!IMPORTANT]
+> **LabelBridge è un progetto indipendente e non è un prodotto ufficiale GLS o Zebra.**
+
 Autore: **Giovanni Lillo** · Versione **1.5.0** · Android **8.0 o successivo**
 
 ## Perché nasce LabelBridge
