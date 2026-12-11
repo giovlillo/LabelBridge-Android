@@ -1,0 +1,12 @@
+{
+  "html_anchors": 63,
+  "html_links": 17,
+  "offline_assets": true,
+  "application_version": "1.5.0",
+  "documentation_revision": "2026-12-11",
+  "releases_checked": 9,
+  "current_app_unit_tests": 49,
+  "current_app_android_lint_errors": 0,
+  "external_browser_incident_cause_confirmed": false,
+  "apk_files_unchanged": true
+}

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabelBridge 1.5.0 — Documentazione tecnica e changelog</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#20313c;background:#f2f5f7;line-height:1.65}
+body{margin:0}header{background:#123c4d;color:#fff;padding:42px max(24px,calc((100vw - 1100px)/2))}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}header p{margin:6px 0;color:#d5e4eb}.tag{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+nav{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-bottom:1px solid #d9e1e6;padding:12px max(24px,calc((100vw - 1100px)/2));z-index:1}
+nav a{padding:6px 10px;background:#eef4f6;border-radius:5px;white-space:nowrap}a{color:#076b87;text-underline-offset:3px}
+main{max-width:1100px;margin:28px auto;padding:0 20px}section{background:#fff;border:1px solid #dbe4e8;border-radius:8px;padding:28px;margin:26px 0;scroll-margin-top:110px}
+h2{color:#123c4d;font-size:1.65rem;line-height:1.3}h3{border-bottom:1px solid #dbe4e8;padding-bottom:8px;margin-top:34px;font-size:1.25rem;scroll-margin-top:110px}h4{font-size:1.05rem;margin-top:24px}
+code{font-family:Consolas,monospace;font-size:.88em;overflow-wrap:anywhere;background:#edf3f6;padding:2px 4px;border-radius:3px}pre{overflow-x:auto;background:#edf3f6;padding:18px;border-left:3px solid #087a91}pre code{white-space:pre;padding:0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #dbe4e8;padding:10px 12px}th{background:#edf3f6;color:#123c4d}tr:nth-child(even) td{background:#fafcfd}
+li{margin:6px 0}footer{max-width:1100px;padding:15px 20px 40px;margin:auto;color:#526977}button{font:inherit;border:1px solid #a7bdc8;padding:7px 12px;border-radius:4px;background:#fff;color:#123c4d;cursor:pointer}
+@media(max-width:640px){section{padding:16px}header{padding:28px 20px}nav{padding:10px 16px}h1{font-size:1.6rem}}
+@media print{:root{background:white;color:black;font-size:10pt}nav,button{display:none}header{background:white;color:black;padding:0}header p{color:black}main{max-width:none;padding:0}section{border:0;padding:0;break-before:page}section:first-child{break-before:auto}h2,h3,h4{break-after:avoid}tr,pre{break-inside:avoid}a{color:inherit}pre{white-space:pre-wrap}.table-wrap{overflow:visible}footer{padding:0}}
+</style></head><body><header><div class="tag">Manuale di progetto</div><h1>LabelBridge</h1><p>Autore: Giovanni Lillo</p>
+<p>Architettura, funzionamento, guida operativa e cronologia completa</p><p>App 1.5.0 · Documentazione dell'11 dicembre 2026</p>
+<p>Nomi reali delle stampanti di rete e scelta A4 Android · Browser esterno: segnalazione da accertare</p></header><nav><a href="#indice">Indice e stato</a><a href="#manuale">Manuale tecnico</a><a href="#changelog">Changelog completo</a><a href="#guida">Guida operativa</a><button type="button" onclick="window.print()">Stampa / salva in PDF</button></nav><main><section id="indice" aria-label="Indice e stato"><h2 id="indice-documentazione-labelbridge">Documentazione LabelBridge</h2>
+<p>Autore: <strong>Giovanni Lillo</strong>.</p>
+<p>Revisione documentale: <strong>11 dicembre 2026</strong>. Versione applicativa descritta: <strong>1.5.0</strong>, versionCode <strong>9</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Documento</th><th scope="col">Contenuto</th><th scope="col">Destinatari</th></tr></thead><tbody>
+<tr><td><a href="#manuale">Manuale tecnico</a></td><td>Lavoro di analisi, architettura, protocollo, stampa, certificati, dati, compilazione e verifiche</td><td>Sviluppatori e manutentori</td></tr>
+<tr><td><a href="#changelog">Changelog</a></td><td>Tutte le release distribuite, dalla 1.0.0 alla 1.5.0, con modifiche e limiti storici</td><td>Referenti e manutentori</td></tr>
+<tr><td><a href="#guida">Guida operativa e browser esterno</a></td><td>Configurazione, uso quotidiano, gestione dei mancati invii e prova comparativa</td><td>Operatori e assistenza</td></tr>
+<tr><td><a href="STORICO_RELEASE.json">Registro degli artefatti</a></td><td>Hash dei pacchetti effettivamente presenti, versionCode e differenze tra archivi sorgenti</td><td>Verifica della distribuzione</td></tr>
+<tr><td><a href="LabelBridge-documentazione.html">Edizione consultabile dal browser</a></td><td>I documenti raccolti in una pagina HTML autonoma, leggibile offline e stampabile</td><td>Tutti</td></tr>
+</tbody></table></div>
+<p>I documenti descrivono il codice e gli archivi disponibili nel progetto. La cronologia delle versioni è stata confrontata con i nove ZIP sorgenti pubblicati. Dove mancano date di rilascio formalmente registrate si usa l&#x27;ordine delle versioni, senza attribuire date ricavate dagli orari dei file.</p>
+<h3 id="indice-stato-del-collaudo">Stato del collaudo</h3>
+<p>L&#x27;utente ha confermato accesso GLS, riconoscimento della stampante e stampa fisica di etichette. Ha inoltre confermato che il ridimensionamento corregge il taglio e segnalato la successiva riduzione eccessiva del Data Matrix. La 1.3.2 corregge il ridimensionamento del codice e mantiene la privacy nella posizione del modello originale, riducendone il testo.</p>
+<p>La 1.5.0 elimina il produttore fisso dalle azioni A4 e dall&#x27;elenco GLS: cerca i nomi realmente annunciati dalle stampanti di rete e mantiene <strong>Scegli stampante A4…</strong> per accedere alla scelta Android. Android non permette di importare l&#x27;intero elenco degli altri servizi nel portale o di preselezionare la stampante nel pannello di sistema; l&#x27;operatore conferma sempre dispositivo e A4 nel pannello Android. La ricerca di rete non certifica la capacità A4. Il percorso nativo PDF riguarda il browser integrato. Sono conservati i miglioramenti operatore, uscita e contrasto della 1.4.0. Rilevamento sulla LAN e distinta reale richiedono conferma sul tablet; i risultati automatici sono nel registro di verifica del pacchetto.</p>
+<p>Il 20 ottobre 2026 è stato segnalato un comportamento intermittente dal browser esterno: inizialmente stampa, poi il sito non mostra errori ma la Zebra non produce etichette; dal browser integrato la stampa funziona. Non è stato controllato se, durante il mancato invio, comparissero lavori in Attività di stampa. Browser/versione e condizioni temporali del blocco non sono disponibili. <strong>Causa non accertata; nessuna correzione del browser esterno viene dichiarata in questa revisione.</strong></p>
+<p>Il problema intermittente del browser esterno resta da accertare: la 1.5.0 non viene presentata come sua correzione. La sezione Diagnosi stampa rimane rimossa.</p>
+<h3 id="indice-consegna">Consegna</h3>
+<p>La copia pronta per la consultazione è in <code>dist/Documentazione-LabelBridge-1.5.0/</code>; il pacchetto completo è <code>dist/LabelBridge-1.5.0-documentazione.zip</code>. Il codice e l&#x27;APK sono distribuiti separatamente. Il pacchetto documentale non contiene credenziali, chiavi private, foto o ZPL delle spedizioni.</p></section>
+<section id="manuale" aria-label="Manuale tecnico"><h2 id="manuale-labelbridge-1-5-0-manuale-tecnico">LabelBridge 1.5.0 — manuale tecnico</h2>
+<p>Autore: <strong>Giovanni Lillo</strong>.</p>
+<p>Revisione: <strong>11 dicembre 2026</strong>. Riferimento: Android applicationId <code>it.labelbridge.android</code>, versionCode <strong>9</strong>. Questo documento descrive l&#x27;implementazione presente, distinguendola dalle funzionalità possibili ma non realizzate.</p>
+<h3 id="manuale-1-obiettivo-e-contesto-operativo">1. Obiettivo e contesto operativo</h3>
+<p>LabelBridge consente al portale <code>https://weblabeling.gls-italy.com/</code> di inviare etichette ZPL/EPL a una Zebra ZD421 in LAN attraverso un tablet Lenovo. Il profilo confermato è <strong>100 × 150 mm, 203 dpi</strong>. Le distinte di spedizione sono documenti A4 destinati a una stampante A4 disponibile tramite i servizi di stampa Android.</p>
+<p>L&#x27;app è autonoma: non richiede un servizio Windows attivo, un account LabelBridge o un servizio cloud di stampa. Non integra l&#x27;SDK Intune. Eventuali valori Android gestiti vengono letti come valori iniziali facoltativi; le impostazioni salvate nell&#x27;app hanno precedenza. Le configurazioni del dispositivo e della rete restano esterne all&#x27;app.</p>
+<p>Per la Zebra si usa il linguaggio della stampante su TCP, senza driver Windows, senza passare dal servizio A4 Android e senza conversione di PDF. Zebra Browser Print e Link-OS SDK non sono dipendenze dell&#x27;implementazione.</p>
+<h3 id="manuale-2-analisi-del-programma-windows-e-lavoro-svolto">2. Analisi del programma Windows e lavoro svolto</h3>
+<p>Il punto di partenza è <code>wlcs.exe</code>, WLCS 1.5.0 di GLS Italy: un launcher Windows x86 Launch4j con applicazione Java 8 incorporata. Il pacchetto comprendeva Java 8u392; il servizio usava Jooby/Undertow, Gson, componenti Swing/AWT, librerie di stampa desktop e seriali.</p>
+<p>Sono stati eseguiti:</p>
+<ol>
+<li>Inventario del pacchetto, estrazione dell&#x27;archivio Java e ricostruzione delle API dal bytecode.</li>
+<li>Decompilazione con CFR 0.152: 70 classi applicative ricondotte a 53 file Java.</li>
+<li>Studio di rilevamento del servizio, elenco stampanti, strutture JSON, comandi LAN e API sui file.</li>
+<li>Verifica isolata del renderer Gson originale: la risposta delle rotte di stampa è la stringa JSON vuota <code>&quot;&quot;</code>, non un corpo HTTP vuoto.</li>
+<li>Confronto del metodo TCP recuperato con il trasporto del port: stessi byte per ASCII, caratteri non ASCII, comando vuoto e comando da 800.000 byte, usando solo loopback.</li>
+<li>Sostituzione dei componenti desktop con interfaccia, servizio, WebView, archiviazione e stampa PDF Android.</li>
+<li>Analisi locale dei campioni di stampa forniti e introduzione dell&#x27;adattamento del layout operativo, seguito dalle correzioni dei codici e della privacy.</li>
+</ol>
+<p>Non è stata convertita direttamente l&#x27;interfaccia Windows. È stata realizzata un&#x27;app Android che riproduce il contratto WLCS utile al portale e sostituisce le parti dipendenti dal sistema operativo.</p>
+<p>Gli script e le evidenze sono in <code>analysis/inspect_wlcs.py</code>, <code>analysis/decompile_wlcs.py</code>, <code>analysis/decompilation-provenance.json</code>, <code>analysis/RendererProbe.java</code> e <code>analysis/ZPL_LAN_PROTOCOL.md</code>. Il programma originale non è stato avviato come servizio per inviare lavori alla stampante durante questi controlli. I materiali di analisi e il programma Windows sono conservati separatamente e non fanno parte della repository GitHub del port Android.</p>
+<h3 id="manuale-3-architettura">3. Architettura</h3>
+<p>Il progetto <code>android-port/</code> ha due moduli:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Modulo</th><th scope="col">Responsabilità</th></tr></thead><tbody>
+<tr><td><code>core</code></td><td>API WLCS, listener HTTP, controlli delle origini, file privati, formato etichette, adattamento ZPL, trasporto TCP</td></tr>
+<tr><td><code>app</code></td><td>Configurazione, ciclo di vita Android, browser integrato, coda di stampa, identità TLS, PDF A4 e condivisione</td></tr>
+</tbody></table></div>
+<h4 id="manuale-percorso-etichette-dal-browser-integrato">Percorso etichette dal browser integrato</h4>
+<pre><code>Portale GLS nella WebView
+    → wlcs-bridge.js intercetta le API WLCS locali
+    → onJsPrompt verifica l&#x27;origine GLS e la richiesta
+    → BridgeApi interpreta il comando
+    → PrinterQueue riceve il lavoro
+    → LabelFormat / ZplFit applicano il profilo salvato
+    → coda sequenziale dei comandi preparati
+    → TcpTransport invia i byte alla Zebra LAN</code></pre>
+<p>La preparazione del lavoro avviene nella chiamata <code>commands</code>, prima dell&#x27;inserimento in coda. Tutte le etichette della richiesta vengono preparate prima di inviarne una: una sintassi non supportata non deve produrre una stampa parziale della richiesta.</p>
+<h4 id="manuale-percorso-etichette-dal-browser-esterno">Percorso etichette dal browser esterno</h4>
+<pre><code>Portale GLS nel browser esterno
+    → richiesta HTTP o HTTPS verso il tablet stesso
+    → listener locale 127.0.0.1:1412 oppure 127.0.0.1:1443
+    → LocalHttpServer → BridgeApi → stessa coda e stesso trasporto Zebra</code></pre>
+<p>Questo percorso richiede che i listener siano disponibili e che il browser consenta la richiesta locale. Il browser integrato chiama invece il codice nativo: il successo interno non prova la raggiungibilità dei listener dal browser esterno.</p>
+<h4 id="manuale-percorso-distinte-a4">Percorso distinte A4</h4>
+<pre><code>Distinta GLS PDF nel browser integrato
+    → acquisizione del documento originale
+    → dialogo Documento GLS · stampa A4
+    → A4PdfAdapter / PrintManager
+    → servizio di stampa Android scelto dall&#x27;operatore
+    → stampante disponibile in A4</code></pre>
+<p>Il PDF non passa nella coda TCP della Zebra. La stampante fisica viene selezionata nel dialogo Android; nessun produttore è imposto.</p>
+<h3 id="manuale-4-componenti-principali">4. Componenti principali</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Componente</th><th scope="col">Funzione</th></tr></thead><tbody>
+<tr><td><code>MainActivity</code></td><td>IP, alias, porte, formato, DPI, margine, avvio/arresto, prove, import ZPL/EPL e attività</td></tr>
+<tr><td><code>SettingsStore</code></td><td>Preferenze persistenti e lettura facoltativa di valori Android gestiti</td></tr>
+<tr><td><code>AppRuntime</code></td><td>Istanza condivisa di configurazione, API, coda, listener e ultimi 80 eventi di attività in memoria</td></tr>
+<tr><td><code>BridgeService</code></td><td>Servizio foreground <code>connectedDevice</code>, notifica e avvio dei listener; ritorna <code>START_STICKY</code></td></tr>
+<tr><td><code>BrowserActivity</code></td><td>WebView desktop, finestre del portale, canale nativo, documenti A4, upload e menu</td></tr>
+<tr><td><code>wlcs-bridge.js</code></td><td>Intercettazione mirata di fetch/XHR, window.print e PDF blob/data nel browser integrato</td></tr>
+<tr><td><code>BridgeApi</code></td><td>Contratto JSON e adattamento delle rotte WLCS</td></tr>
+<tr><td><code>LocalHttpServer</code></td><td>HTTP/1.1 su socket locale fornito dall&#x27;app, con CORS e limiti di richiesta</td></tr>
+<tr><td><code>OriginPolicy</code></td><td>Origine GLS autorizzata e insieme delle API locali ammesse</td></tr>
+<tr><td><code>PrinterQueue</code></td><td>Preparazione integrale, invio sequenziale, limiti, annullamento e stato dei lavori</td></tr>
+<tr><td><code>LabelFormat</code></td><td>Dimensioni fisiche e riscrittura controllata di PW/LL</td></tr>
+<tr><td><code>ZplFit</code></td><td>Adattamento dei comandi ZPL osservati, immagini e specifico campo privacy GLS</td></tr>
+<tr><td><code>TcpTransport</code></td><td>Invio cancellabile con timeout e chiusura del socket</td></tr>
+<tr><td><code>TlsIdentity</code></td><td>CA e certificato server locali per i listener HTTPS esterni</td></tr>
+<tr><td><code>PrivateFiles</code></td><td>API file circoscritte alla directory privata e al percorso virtuale <code>/LabelBridge</code></td></tr>
+<tr><td><code>A4PdfAdapter</code></td><td>Passaggio dei byte originali del PDF al sistema di stampa Android</td></tr>
+<tr><td><code>A4PrintRequest</code></td><td>Validazione integrale dei PDF e selezione del percorso diretto Android per ogni singolo documento</td></tr>
+<tr><td><code>NetworkPrinters</code></td><td>Ricerca limitata DNS-SD dei nomi annunciati in rete</td></tr>
+<tr><td><code>PrinterNames</code></td><td>Composizione e deduplicazione della lista GLS, senza produttori fissi</td></tr>
+<tr><td><code>SystemBars</code></td><td>Sfondo scuro dietro la navigazione Android, icone chiare e insets condivisi tra schermata principale e browser</td></tr>
+</tbody></table></div>
+<p><code>PrintCapture</code> non è presente nella 1.3.2. Il metodo di migrazione <code>discardLegacyDiagnostics</code> rimuove solo i precedenti file privati noti di acquisizione; non offre una funzione di diagnosi e non cancella gli ZIP esportati dall&#x27;utente.</p>
+<h3 id="manuale-5-protocollo-e-api">5. Protocollo e API</h3>
+<p>Le porte predefinite sono <strong>HTTP 1412</strong>, <strong>HTTPS 1443</strong> e <strong>TCP Zebra 9100</strong>. I listener Android sono associati a <strong>127.0.0.1</strong>, non a tutte le interfacce della LAN. La policy riconosce anche nomi localhost/IPv6, ma l&#x27;app corrente non apre un listener dedicato su <code>::1</code>: un percorso esterno che usasse soltanto IPv6 richiederebbe verifica.</p>
+<p>Le rotte seguenti sono POST; <code>/</code> e <code>/GetInfo</code> ammettono anche GET. Per un controllo manuale tramite barra indirizzi usare quindi <code>/GetInfo</code>, non <code>/IsRunning</code>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Rotta</th><th scope="col">Dati principali e comportamento</th></tr></thead><tbody>
+<tr><td><code>/</code></td><td>Risposta JSON <code>&quot;WLCS&quot;</code></td></tr>
+<tr><td><code>/IsRunning</code></td><td>Restituisce il flag di disponibilità del servizio API</td></tr>
+<tr><td><code>/GetInfo</code></td><td>Metadati costanti di compatibilità WLCS 1.5.0; indipendenti dalla versione Android (ora anch’essa 1.5.0)</td></tr>
+<tr><td><code>/GetMachineName</code></td><td>Produttore/modello del tablet</td></tr>
+<tr><td><code>/GetPrintersList</code></td><td>Alias Zebra, nomi DNS-SD rilevati e azione generica Scegli stampante A4…</td></tr>
+<tr><td><code>/PrintGlsViaNetwork</code></td><td><code>Command</code>, con convenzione originale dei byte bassi dei caratteri</td></tr>
+<tr><td><code>/PrintGlsViaSerialPort</code></td><td><code>Command</code>, adattato alla Zebra LAN configurata</td></tr>
+<tr><td><code>/PrintZplViaDriver</code></td><td><code>ZplCommandList</code>, <code>PauseBetweenPrints</code>; trasporto LAN con codifica Windows-1252</td></tr>
+<tr><td><code>/PrintZplViaSerialPort</code></td><td>Lista ZPL adattata alla LAN, con codifica Windows-1252</td></tr>
+<tr><td><code>/PrintEpl</code></td><td><code>EplCommandList</code>, inviata alla LAN; il linguaggio non viene convertito</td></tr>
+<tr><td><code>/PrintPdf</code></td><td>Integrato: intercettazione nativa per A4; listener esterno: HTTP 501 con indicazione del percorso supportato</td></tr>
+<tr><td><code>/SelectDirectory</code></td><td>Directory virtuale privata <code>/LabelBridge</code></td></tr>
+<tr><td><code>/GetOneFileFromDirectory</code></td><td>Lettura filtrata dei file nella directory autorizzata</td></tr>
+<tr><td><code>/WriteFile</code></td><td>Salvataggio privato del contenuto Base64</td></tr>
+<tr><td><code>/DeleteFile</code></td><td>Cancellazione di un file nel percorso privato autorizzato</td></tr>
+<tr><td><code>/WriteBarcodeFile</code></td><td>File testuale compatibile con i dati di spedizione e colli</td></tr>
+<tr><td><code>/WriteLog</code></td><td>Scrittura compatibile richiesta dal portale nella directory privata</td></tr>
+</tbody></table></div>
+<p>I campi <code>PrinterName</code> o <code>Port</code> delle richieste non consentono al sito di scegliere una destinazione di rete arbitraria: l&#x27;invio usa host e porta salvati nell&#x27;app. Il riconoscimento dell&#x27;alias nel sito non è una conferma di connessione fisica o di stato della Zebra.</p>
+<p>La 1.5.0 non espone più il nome fisso della 1.4.0. <code>PrinterNames</code> filtra caratteri di controllo, nomi riservati e duplicati, limita la lista e aggiunge sempre l&#x27;azione <strong>Scegli stampante A4…</strong>. Il vecchio alias resta riconosciuto solo per compatibilità delle preferenze GLS. Le rotte termiche accettano nomi corrispondenti all&#x27;alias o all&#x27;host Zebra salvati, o richieste senza nome; altri nomi e PDF grezzi sono rifiutati prima della coda.</p>
+<p><code>NetworkPrinters</code> usa <code>NsdManager</code> per una ricerca di 8 secondi dei servizi <code>_ipp._tcp.</code>, <code>_ipps._tcp.</code> e <code>_printer._tcp.</code>; mantiene nomi annunciati in memoria, deduplicati senza distinzione maiuscole/minuscole. All&#x27;apertura e all&#x27;avvio si applica un intervallo minimo di 30 secondi; <strong>Aggiorna stampanti di rete</strong> forza una nuova ricerca. Le ricerche precedenti vengono fermate e i callback tardivi ignorati tramite generazione. Non vengono risolti indirizzi né inviati dati ai dispositivi scoperti. Non si effettua alcuna verifica IPP di disponibilità o formato A4.</p>
+<p>Il catalogo di tutti gli altri servizi di stampa Android non è accessibile a una normale app tramite le API pubbliche. I dispositivi non annunciati, aggiunti manualmente o su altre reti possono quindi mancare nell&#x27;elenco GLS. <strong>Scegli stampante A4…</strong> apre il percorso di scelta Android: la stampante fisica va sempre confermata nel pannello, anche se il nome è già stato selezionato in GLS, perché <code>PrintManager.print()</code> non accetta un ID di stampante da preselezionare. Non sono richiesti IP A4 né è implementato un trasporto PDF diretto IPP. <a href="https://developer.android.com/reference/android/print/PrintManager">API PrintManager</a>, <a href="https://developer.android.com/develop/connectivity/wifi/use-nsd">ricerca NSD</a>.</p>
+<p>Nel browser integrato ogni singola <code>/PrintPdf</code> apre il pannello Android in A4 a prescindere dal nome scelto. I lotti rimangono nell&#x27;elenco documenti per evitare dialoghi concorrenti. La validazione integrale precede il salvataggio di qualsiasi elemento. Il listener esterno continua a restituire 501 a <code>/PrintPdf</code>.</p>
+<p>Le risposte mantengono i nomi originali e i campi null del contratto. Alcuni corpi file sono supportati anche come JSON codificato Base64 e invertito. La risposta di stampa <code>&quot;&quot;</code> conferma l&#x27;accettazione per l&#x27;accodamento, non la stampa fisica.</p>
+<h3 id="manuale-6-formato-etichette-e-adattamento">6. Formato etichette e adattamento</h3>
+<h4 id="manuale-impostazioni-e-modalita">Impostazioni e modalità</h4>
+<div class="table-wrap"><table><thead><tr><th scope="col">Impostazione</th><th scope="col">Valore iniziale Android</th></tr></thead><tbody>
+<tr><td>Larghezza / altezza</td><td>100 / 150 mm</td></tr>
+<tr><td>DPI</td><td>203</td></tr>
+<tr><td>Applica dimensioni allo ZPL</td><td>Attivo</td></tr>
+<tr><td>Adatta il contenuto all&#x27;etichetta</td><td>Attivo per le preferenze mancanti; conserva il valore se già salvato</td></tr>
+<tr><td>Margine</td><td>2 mm</td></tr>
+</tbody></table></div>
+<p>A 203 dpi la testina è trattata come 8 punti/mm: <strong>800 × 1200 punti</strong>. A 300 dpi si usano 12 punti/mm. Cambiare il valore DPI nell&#x27;app non modifica la testina né trasforma automaticamente un modello sorgente generato per un&#x27;altra risoluzione.</p>
+<ul>
+<li><strong>Applica dimensioni disattivo:</strong> invia lo ZPL originale senza riscrittura del profilo.</li>
+<li><strong>Applica dimensioni attivo, adattamento disattivo:</strong> inserisce/sostituisce PW e LL; non riduce gli oggetti. Portare solo la larghezza a 98 mm non restringe testi o barcode.</li>
+<li><strong>Entrambe attive:</strong> esegue prima l&#x27;adattamento del contenuto supportato e poi imposta l&#x27;area fisica.</li>
+</ul>
+<p>La larghezza è validata tra 1 e 104 mm, l&#x27;altezza tra 1 e 991 mm. Il margine è tra 0 e 10 mm e deve essere inferiore a metà del lato minore. Sono limiti del profilo software: il supporto e la calibrazione reali restano da verificare sulla stampante. L&#x27;app non esegue calibrazione, reset o salvataggi permanenti della configurazione Zebra.</p>
+<h4 id="manuale-campione-gls-operativo">Campione GLS operativo</h4>
+<p>Il modello ricevuto contiene riquadri che raggiungono il punto <strong>808</strong>, oltre gli 800 disponibili. Con margini di 16 punti per lato, la larghezza utile è 768 e il fattore orizzontale è <strong>768/808 ≈ 0,950495</strong>. Sul campione l&#x27;altezza non richiede riduzione; il bordo destro dei riquadri preparati arriva a <strong>784</strong>.</p>
+<p>L&#x27;adattamento preserva integralmente i campi dati FD/FV. Trasforma posizioni, riquadri, dimensioni dei font gestiti e logo; i barcode restano comandi nativi. BY e BX sono arrotondati a moduli interi. Nel profilo confermato BY rimane 3, il Code 128 mantiene altezza 235 e il Data Matrix mantiene modulo 4. Non si applica interpolazione grigia ai barcode nativi.</p>
+<p>La 1.3.2 riduce lo specifico campo privacy GLS <strong>nella sua posizione nel modello</strong>, senza footer, riordino o ritorno a capo. Per questo campo usa il font scalabile nativo 0 al posto di AQ: sul campione <code>FO4,185</code> diventa, come per gli altri oggetti, <code>FO20,201</code>, con <code>A0N,18,8</code>. La larghezza massima conservativa del testo termina a x=508, prima dell&#x27;origine del Data Matrix a x=572. Il testo pubblico completo resta invariato. Il riconoscimento richiede testo, coordinate, font e Data Matrix del modello osservato: non è una regola universale per qualsiasi etichetta GLS futura.</p>
+<p>Per la demo, costituita da una sola immagine, il ridimensionamento è proporzionale. GFA supporta esadecimale, RLE Zebra, B64 e Z64 con controllo CRC e limite dei byte espansi. L&#x27;uscita grafica è esadecimale e può essere più grande dell&#x27;originale compresso.</p>
+<p>Comandi, rotazioni o trasformazioni non gestiti vengono rifiutati prima della trasmissione; riduzioni superiori al 50% e moduli troppo piccoli non vengono accettati. L&#x27;algoritmo misura riquadri, raster e alcune altezze testuali: non è un renderer completo del firmware Zebra e non garantisce l&#x27;assenza di sovrapposizioni per qualsiasi contenuto variabile.</p>
+<p>L&#x27;etichetta di prova interna bypassa l&#x27;adattamento per misurare il supporto fisico. Per collaudare la correzione GLS occorre una vera etichetta del portale e il lettore operativo.</p>
+<h3 id="manuale-7-coda-trasporto-ed-esito-della-stampa">7. Coda, trasporto ed esito della stampa</h3>
+<p>La coda è sequenziale, con capacità di 32 lavori in attesa e budget complessivo di memoria riservata di 32 MiB. Una lista può contenere fino a 500 comandi; la pausa opzionale tra elementi è limitata a 60 secondi. Le configurazioni e i comandi preparati rimangono associati al lavoro accodato anche se l&#x27;operatore cambia successivamente il profilo.</p>
+<p>Il trasporto apre un socket alla Zebra, scrive i byte, esegue flush e chiude. Il timeout di connessione è al massimo 5 secondi; un watchdog chiude il socket dopo 30 secondi complessivi di invio. L&#x27;annullamento chiude il socket attivo e invalida i lavori precedenti ancora in attesa.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Messaggio</th><th scope="col">Significato</th></tr></thead><tbody>
+<tr><td>In coda</td><td>Richiesta accettata dalla coda</td></tr>
+<tr><td>Invio in corso</td><td>Esecuzione del trasferimento</td></tr>
+<tr><td>Inviato alla Zebra</td><td>Scrittura dei byte completata senza errore rilevato; nessun riscontro fisico dalla stampante</td></tr>
+<tr><td>Invio non riuscito (esito da verificare)</td><td>Errore; non è garantito che la stampante non abbia già ricevuto parte o tutto il lavoro</td></tr>
+<tr><td>Annullato / Interrotto</td><td>Cancellazione software; non può ritirare etichette già ricevute dalla stampante</td></tr>
+</tbody></table></div>
+<p>Non sono presenti conferme hardware, interrogazione carta/testina, scoperta automatica, persistenza della coda dopo la morte del processo o reinvio automatico. Prima di ristampare dopo un errore occorre controllare le etichette già uscite.</p>
+<h3 id="manuale-8-browser-integrato-browser-esterno-e-servizio">8. Browser integrato, browser esterno e servizio</h3>
+<p>Dalla 1.4.0 i due pulsanti di accesso GLS precedono le impostazioni. I campi sono chiusi sui tablet configurati e si aprono con <strong>Mostra impostazioni</strong>; aprire GLS usa le preferenze salvate e non registra modifiche accidentali non confermate. Il browser ha <strong>Esci</strong>, che chiude il task dell&#x27;interfaccia mantenendo il servizio di stampa. Il menu delle impostazioni torna alla schermata principale riutilizzandola. <code>SystemBars</code> disegna una protezione scura dietro le icone chiare della navigazione Android anche se il sistema forza l&#x27;edge-to-edge, mantenendo contenuti fuori da barre e tastiera. <a href="https://developer.android.com/develop/ui/views/layout/edge-to-edge">Riferimento Android insets</a>.</p>
+<p>La WebView richiede il supporto <code>DOCUMENT_START_SCRIPT</code>. Lo script è installato solo sull&#x27;origine HTTPS GLS autorizzata; il canale nativo controlla anche l&#x27;origine comunicata dal framework. Le altre chiamate fetch/XHR non vengono riscritte. Gli errori TLS del sito vengono rifiutati. Non viene installato un <code>addJavascriptInterface</code> generico.</p>
+<p>Il servizio foreground mantiene la notifica e usa <code>START_STICKY</code>, che prevede un tentativo di riavvio del servizio dopo determinate terminazioni del processo: non equivale a disponibilità continua garantita. Non sono implementati avvio automatico al boot, monitor periodico dei listener o blocchi permanenti di CPU/Wi-Fi. <a href="https://developer.android.com/reference/android/app/Service">Riferimento Android Service</a>.</p>
+<p>Ogni avvio del runtime chiude e ricrea i listener; l&#x27;apertura del browser esterno viene richiesta subito dopo l&#x27;avvio asincrono del servizio. Esiste quindi un intervallo iniziale prima della disponibilità effettiva: non prova la causa del blocco segnalato dopo alcune stampe. I listener hanno timeout di lettura di 15 secondi e un pool limitato; non vengono archiviati dettagli di ogni richiesta HTTP rifiutata.</p>
+<p>Chrome può richiedere un&#x27;autorizzazione del sito per accedere a destinazioni locali, compreso loopback. La presenza delle intestazioni CORS e Private Network Access nel server non sostituisce tale autorizzazione. La versione e le impostazioni del browser effettivamente usato devono essere verificate sul tablet. <a href="https://developer.chrome.com/blog/local-network-access">Documentazione Chrome</a>.</p>
+<p>Il problema intermittente segnalato resta aperto: al momento non ci sono evidenze che identifichino un guasto di driver, una scadenza del certificato o un arresto del servizio. La guida operativa descrive i controlli necessari senza reintrodurre la funzione Diagnosi stampa.</p>
+<h3 id="manuale-9-certificati-e-sicurezza-locale">9. Certificati e sicurezza locale</h3>
+<p>Esistono tre identità distinte:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Identità</th><th scope="col">Utilizzo</th></tr></thead><tbody>
+<tr><td>Certificato HTTPS del sito GLS</td><td>Validazione della connessione al portale; gestita normalmente dal browser</td></tr>
+<tr><td>CA e certificato HTTPS locali LabelBridge</td><td>Listener HTTPS sul tablet, per browser esterno</td></tr>
+<tr><td>Certificato di firma APK</td><td>Identità dell&#x27;app e compatibilità degli aggiornamenti Android</td></tr>
+</tbody></table></div>
+<p><code>TlsIdentity</code> genera una CA e un certificato server RSA 2048 con SHA256withRSA per ciascuna installazione. I nomi includono localhost, 127.0.0.1 e ::1; ciò non implica l&#x27;apertura di un listener IPv6. La validità finale è impostata a <strong>5 × 365 giorni dalla generazione</strong>, con inizio retrodatato di un giorno. La data dipende dall&#x27;orologio del tablet al primo avvio che genera l&#x27;identità.</p>
+<p>Il keystore <code>local-tls.p12</code> e la relativa password rimangono nei dati privati dell&#x27;app. Il comando Esporta certificato locale salva solo la CA pubblica <code>LabelBridge-CA.cer</code> tramite selettore documenti: <strong>non installa il certificato nel sistema Android</strong> e non esporta le chiavi private.</p>
+<p>Il browser integrato non dipende da quel certificato per il canale WLCS. Nel browser esterno, l&#x27;eventuale fiducia HTTPS va verificata nel browser/dispositivo; non viene garantita dal solo export. Nella 1.5.0 non esistono rinnovo automatico o pulsante di rigenerazione. Prima della scadenza andrà introdotta una gestione del rinnovo; eventuali certificati pubblici installati manualmente andranno aggiornati quando l&#x27;identità cambia. Non è una funzionalità già disponibile.</p>
+<p>Il server applica una allowlist dell&#x27;origine GLS, controlla Host, struttura e dimensioni HTTP. La dimensione massima del corpo è 10 MiB; intestazioni e concorrenza sono limitate. Le API file rifiutano percorsi fuori dalla directory privata. Non c&#x27;è autenticazione mediante segreto tra browser e listener: i controlli delle origini sono controlli del contesto web, non un&#x27;autenticazione forte per altre app locali.</p>
+<h3 id="manuale-10-dati-permessi-e-distribuzione">10. Dati, permessi e distribuzione</h3>
+<p>L&#x27;app richiede Internet, stato/cambio della rete, foreground service per dispositivo connesso e notifiche nelle versioni Android che le prevedono. Non richiede accesso generale a tutta la memoria del tablet. Manifest <code>allowBackup=false</code>; file condivisi tramite FileProvider e accessi limitati.</p>
+<p>Le preferenze contengono configurazione e password del keystore locale. Cookie e DOM storage sono quelli della WebView; l&#x27;app non possiede un archivio separato di password GLS. Documenti delle API WLCS sono privati; i PDF A4 possono essere conservati nella cache ed essere rimossi dal sistema. Gli ultimi documenti vengono elencati fino a 30 elementi. Gli eventi di attività sono in memoria e non sono un archivio persistente completo delle stampe.</p>
+<p>La rimozione di Diagnosi stampa non elimina le API file compatibili WLCS, compresa <code>/WriteLog</code>: questa è una funzionalità del protocollo distinta dall&#x27;acquisizione ZPL rimossa.</p>
+<p>Le etichette e i documenti possono contenere dati delle spedizioni. I campioni dell&#x27;utente non sono inseriti nello ZIP sorgenti né in questa documentazione; l&#x27;analisi dei campioni è stata locale. L&#x27;app non implementa un upload diagnostico automatico a servizi terzi.</p>
+<h3 id="manuale-11-compilazione-firma-e-manutenzione">11. Compilazione, firma e manutenzione</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Elemento</th><th scope="col">Valore nel progetto</th></tr></thead><tbody>
+<tr><td>Android minimo</td><td>API 26 / Android 8.0</td></tr>
+<tr><td>compileSdk / targetSdk</td><td>36 / 36</td></tr>
+<tr><td>Linguaggio applicativo</td><td>Java, compatibilità sorgente 8</td></tr>
+<tr><td>JDK di compilazione</td><td>17</td></tr>
+<tr><td>Gradle / plugin Android</td><td>8.13 / 8.13.2</td></tr>
+<tr><td>Dipendenze principali</td><td>Gson 2.11.0, AndroidX WebKit 1.14.0, Core 1.15.0, Activity 1.10.1, Bouncy Castle 1.80</td></tr>
+<tr><td>Test</td><td>JUnit 4.13.2, Robolectric 4.14.1</td></tr>
+</tbody></table></div>
+<p>Da <code>android-port/</code>, con toolchain locale già preparata:</p>
+<pre><code>python build_app.py --no-watch-fs :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+node tests/bridge-js.test.cjs
+python package_app.py</code></pre>
+<p><code>setup_local_sdk.py</code> prepara la toolchain locale; <code>setup_signing.py</code> configura l&#x27;identità di firma quando manca. Per aggiornare installazioni esistenti va conservata la stessa identità: non rigenerare o sostituire le chiavi di produzione. Le chiavi e le password sono in <code>.local/</code>, non nella documentazione o nei sorgenti distribuiti.</p>
+<p><code>package_app.py</code> controlla test, lint, versione, firma, allineamento APK, SDK, asset JavaScript e presenza/assenza dei componenti previsti. Esclude toolchain, cache, build e chiavi private dallo ZIP sorgenti. La firma APK corrente è RSA 3072, schema v2; l&#x27;APK release non è debuggabile.</p>
+<p>L&#x27;aggiornamento si installa sopra la versione precedente e conserva i dati. Non sono implementati distribuzione automatica, aggiornamenti OTA o pubblicazione sul Play Store. Una disinstallazione o cancellazione dei dati rimuove le impostazioni e può cambiare l&#x27;identità TLS alla successiva generazione.</p>
+<h3 id="manuale-12-verifiche-e-lavoro-ancora-aperto">12. Verifiche e lavoro ancora aperto</h3>
+<p>La 1.5.0 ha <strong>49 test automatici superati</strong>, zero errori Android lint e verifica JavaScript superata. Aggiunge controlli sull&#x27;elenco Zebra/A4, separazione delle destinazioni, PDF diretti, accesso con configurazione salvata e protezione delle barre su Android 9 e 15 con grafica nativa. Sono aggiunti test su nomi dinamici, filtraggio, perdita degli annunci, timeout/aggiornamento e isolamento dei callback, oltre ai PDF di qualsiasi destinazione. I risultati correnti di test, lint e firma sono allegati in <code>dist/VERIFICHE.json</code>. Restano i controlli su conservazione dei dati, origini dei campi, privacy, moduli barcode, protocolli, trasporto loopback, preferenze e rimozione della diagnosi.</p>
+<p>Il registro <code>STORICO_RELEASE.json</code> riporta gli hash dei nove APK e ZIP sorgenti disponibili. I risultati fisici riferiti dall&#x27;utente non vengono confusi con i test automatici: stampa di etichette e rientro del layout sono stati confermati; resa corrente sul tablet, scansione operativa, distinta A4 e ricerca di rete richiedono un collaudo specifico registrato.</p>
+<p>Restano aperti: causa del blocco nel browser esterno, comportamento dopo standby/cambio rete/riavvio, flussi multi-collo, layout GLS diversi e gestione futura della scadenza TLS. Non sono introdotte correzioni speculative del browser esterno in questa consegna documentale.</p></section>
+<section id="changelog" aria-label="Changelog completo"><h2 id="changelog-labelbridge-changelog-completo">LabelBridge — changelog completo</h2>
+<p>Aggiornato all&#x27;<strong>11 dicembre 2026</strong>. Cronologia ricostruita dalle richieste, dalle evidenze di lavoro e dal confronto dei <strong>nove archivi sorgenti distribuiti</strong>. Il registro JSON allegato contiene gli hash effettivi dei pacchetti e l&#x27;elenco dei file aggiunti, modificati o rimossi tra release.</p>
+<p>Le date di creazione/modifica dei file non sono state considerate date ufficiali di rilascio. La versione di compatibilità restituita a GLS resta <strong>WLCS 1.5.0</strong>: non è la versione dell&#x27;app Android.</p>
+<h3 id="changelog-quadro-delle-versioni">Quadro delle versioni</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Versione</th><th scope="col">versionCode</th><th scope="col">Cambiamento principale</th><th scope="col">Stato rispetto alla consegna attuale</th></tr></thead><tbody>
+<tr><td>1.0.0</td><td>1</td><td>Prima app Android, browser GLS e stampa ZPL/EPL LAN</td><td>Superata</td></tr>
+<tr><td>1.1.0</td><td>2</td><td>Distinte A4/UTAX nel browser integrato e revisione della barra</td><td>Superata</td></tr>
+<tr><td>1.2.0</td><td>3</td><td>Dimensioni etichette e DPI modificabili; area PW/LL</td><td>Superata</td></tr>
+<tr><td>1.2.1</td><td>4</td><td>Acquisizione manuale dei lavori per analizzare il taglio</td><td>Superata; acquisizione poi rimossa</td></tr>
+<tr><td>1.3.0</td><td>5</td><td>Adattamento reale del layout e margine configurabile</td><td>Superata; riduceva eccessivamente BX da 4 a 3 punti</td></tr>
+<tr><td>1.3.1</td><td>6</td><td>Correzione dei moduli BX e privacy sotto il riquadro</td><td>Superata: posizione della privacy non conforme alla richiesta successiva</td></tr>
+<tr><td>1.3.2</td><td>7</td><td>Privacy ridotta nella posizione originale; rimozione della diagnosi</td><td>Superata</td></tr>
+<tr><td>1.4.0</td><td>8</td><td>Accesso operatore, contrasto navigazione, uscita diretta e destinazione UTAX A4 nel portale</td><td>Superata</td></tr>
+<tr><td><strong>1.5.0</strong></td><td><strong>9</strong></td><td><strong>Stampanti A4 senza produttore fisso, nomi reali di rete e scelta Android</strong></td><td><strong>Ultima release applicativa disponibile</strong></td></tr>
+</tbody></table></div>
+<h3 id="changelog-1-5-0-8-novembre-2026-stampanti-a4-indipendenti-dal-produttore">1.5.0 — 8 novembre 2026: stampanti A4 indipendenti dal produttore</h3>
+<p>Pubblicazione iniziale su GitHub: <strong>11 dicembre 2026</strong>, repository privata. Autore: <strong>Giovanni Lillo</strong>, riportato anche nell’app. Aggiunti README di presentazione, schermate selezionate, indicazioni per i contributi e workflow di verifica; allineato il wrapper alla toolchain Gradle 8.13.</p>
+<ul>
+<li>Rimosso il nome UTAX dalle azioni visibili e dall&#x27;elenco proposto a GLS. Era un riferimento fisso, non il risultato del rilevamento.</li>
+<li>Aggiunta ricerca DNS-SD dei servizi IPP, IPPS e printer per mostrare i nomi realmente annunciati in rete. Nessun produttore predefinito e nessun IP A4 richiesto.</li>
+<li>Ricerca limitata a 8 secondi, aggiornamento automatico distanziato di 30 secondi, aggiornamento manuale e annullamento dei callback obsoleti. Nomi filtrati, deduplicati e mantenuti solo in memoria.</li>
+<li>Aggiunta azione generica <strong>Scegli stampante A4…</strong> e rinominata la sezione <strong>Stampanti per le distinte A4</strong>. Il pannello Android resta disponibile per i dispositivi non annunciati in rete.</li>
+<li>Ogni singola <code>/PrintPdf</code> nel browser integrato apre la scelta Android con PDF originale e A4, indipendentemente dal nome. I lotti restano accessibili da Documenti A4 ricevuti. Il precedente alias fisso viene tollerato per le preferenze salvate, senza essere mostrato.</li>
+<li>Rafforzata la separazione: nomi A4 o obsoleti nelle rotte termiche non possono essere inoltrati alla Zebra.</li>
+</ul>
+<p>Android non permette alle normali app di enumerare le stampanti degli altri servizi o di preselezionare il dispositivo nel proprio pannello. I nomi DNS-SD non attestano capacità A4 o stato pronto: l&#x27;utente sceglie e conferma sempre la stampante fisica nel pannello Android. Nessun invio PDF diretto ai dispositivi scoperti.</p>
+<p>Verifica automatica: <strong>49 test superati</strong>, zero errori Android lint e verifica JavaScript superata. Rilevamento sulla LAN del Lenovo e distinta reale restano da collaudare sul dispositivo. Il supporto nativo A4 è nel browser integrato; <code>/PrintPdf</code> esterno e il precedente problema intermittente esterno restano invariati.</p>
+<h3 id="changelog-1-4-0-8-novembre-2026-navigazione-e-destinazione-a4">1.4.0 — 8 novembre 2026: navigazione e destinazione A4</h3>
+<ul>
+<li>Aggiunto <code>SystemBars</code>, condiviso tra schermata principale e browser: sfondo scuro dietro i comandi Android, icone chiare e gestione degli insets anche con edge-to-edge e barra laterale.</li>
+<li>Spostati in cima <strong>Apri GLS nell’app</strong> e <strong>Apri GLS nel browser esterno</strong>.</li>
+<li>Impostazioni sotto le azioni principali, espandibili e inizialmente chiuse quando è già presente una configurazione. I pulsanti di apertura usano i valori salvati; un IP modificato senza Salva non viene applicato.</li>
+<li>Aggiunto <strong>Esci</strong> nella barra del browser e nel menu: chiusura diretta dell&#x27;interfaccia senza percorrere la cronologia, mantenendo il servizio e i lavori ricevuti. Il ritorno alle impostazioni riusa la schermata principale.</li>
+<li>Corretto l&#x27;elenco WLCS <code>/GetPrintersList</code>, che prima conteneva solo la Zebra: aggiunta <strong>UTAX A4 (stampa Android)</strong>, destinazione per le distinte PDF. Non è un rilevamento automatico della UTAX di rete.</li>
+<li>Aggiunto <code>A4PrintRequest</code>: validazione dell&#x27;intera richiesta prima della stampa e apertura diretta del pannello Android per un singolo PDF indirizzato alla destinazione A4 nel browser integrato. PDF generici e multipli restano accessibili dal percorso documenti A4.</li>
+<li>Aggiunto collegamento alle impostazioni di stampa Android per la selezione/configurazione del servizio UTAX.</li>
+<li>Impedito l&#x27;invio alla Zebra di lavori termici con destinazione UTAX A4 e di contenuti PDF grezzi sulle rotte termiche; riservato il nome A4 per evitare collisioni con l&#x27;alias Zebra.</li>
+<li>Aggiornati test, verifica del pacchetto e documentazione. Algoritmo di adattamento delle etichette e posizione della privacy della 1.3.2 conservati.</li>
+</ul>
+<p>Il nome UTAX ora è fornito al portale; la stampante fisica si seleziona nel dialogo Android. Il collaudo autenticato di una distinta reale sulla UTAX resta sul tablet. Il supporto nativo A4 rimane nel browser integrato; il listener esterno <code>/PrintPdf</code> continua a restituire 501 e l&#x27;intermittenza esterna segnalata in precedenza resta da accertare.</p>
+<p>Verifica automatica: <strong>43 test superati</strong>, zero errori Android lint e test JavaScript superato. I controlli grafici coprono Android 9 e 15; la verifica fisica del contrasto sul Lenovo e della distinta UTAX resta da eseguire.</p>
+<h3 id="changelog-1-3-2-privacy-nella-posizione-originale-e-rimozione-della-diagnosi">1.3.2 — privacy nella posizione originale e rimozione della diagnosi</h3>
+<h4 id="changelog-modifiche-rispetto-alla-1-3-1">Modifiche rispetto alla 1.3.1</h4>
+<ul>
+<li>Eliminato lo spostamento della dicitura privacy sotto il riquadro e lo spazio aggiuntivo che veniva riservato al footer.</li>
+<li>Conservata l&#x27;origine della privacy nella trasformazione comune del modello GLS; nessuno spostamento autonomo, nessuna nuova riga e nessun ritorno a capo.</li>
+<li>Ridotto il campo pubblico GLS riconosciuto con un font Zebra scalabile nativo 0, per farlo rientrare prima del Data Matrix. Sul profilo 100 × 150 mm / 203 dpi: <code>FO20,201</code>, <code>A0N,18,8</code>.</li>
+<li>Riconoscimento circoscritto al testo e alla geometria osservati, compresa la presenza del Data Matrix <code>FO585,195</code> / <code>BXN,4,200</code> nel sorgente.</li>
+<li>Conservati testo completo, ordine e byte dei campi FD/FV, oltre alla correzione dei moduli BX introdotta nella 1.3.1.</li>
+<li>Rimossa la sezione <strong>Diagnosi stampa</strong> con stato, acquisizione, esportazione e cancellazione.</li>
+<li>Rimossi <code>PrintCapture</code>, i collegamenti dalla coda e i test della funzione ormai ritirata.</li>
+<li>Aggiunta pulizia dei vecchi file privati noti di acquisizione all&#x27;avvio. Gli ZIP esportati nelle cartelle scelte dall&#x27;utente non vengono rimossi.</li>
+<li>Aggiornati controlli di confezionamento e istruzioni: il pacchetto viene rifiutato se contiene ancora la classe o le diciture dei controlli rimossi.</li>
+</ul>
+<h4 id="changelog-verifiche">Verifiche</h4>
+<p>33 test superati, zero errori Android lint, APK firmato e verificato. I test delle origini dimostrano che la privacy segue lo stesso adattamento degli altri campi su più profili. I due campioni operativi conservano rispettivamente 20 e 19 campi FD/FV; BY=3, BC alto 235 e BX=4 sul profilo confermato. Il bordo destro dei riquadri è 784 punti.</p>
+<p>La leggibilità fisica finale del testo ridotto e la scansione dei codici devono essere confermate sulla Zebra. Il comportamento intermittente del browser esterno è un problema segnalato, non una correzione già realizzata.</p>
+<h3 id="changelog-1-3-1-moduli-data-matrix-e-primo-intervento-sulla-privacy">1.3.1 — moduli Data Matrix e primo intervento sulla privacy</h3>
+<h4 id="changelog-modifiche-rispetto-alla-1-3-0">Modifiche rispetto alla 1.3.0</h4>
+<ul>
+<li>Sostituito l&#x27;arrotondamento sempre verso il basso dei moduli BX con l&#x27;arrotondamento al punto intero più vicino.</li>
+<li>Una riduzione del layout di circa il 5% non fa più diventare un modulo da 4 punti un modulo da 3, con perdita del 25% della dimensione del codice.</li>
+<li>Mantenuti moduli quadrati e comandi barcode nativi; i dati codificati non vengono riscritti.</li>
+<li>Aggiunta la rilevazione delle altezze richieste di alcuni testi per stimare il limite inferiore del contenuto.</li>
+<li>Riconosciuto il campo privacy GLS e spostato sotto il riquadro principale, con font scalabile e blocco di testo fino a tre righe.</li>
+<li>Riservati 72 punti verticali per distacco e testo; sul campione il nuovo campo era in <code>FO16,832</code>.</li>
+<li>Aggiunti test specifici di arrotondamento, conservazione dei campi e gestione della privacy.</li>
+</ul>
+<h4 id="changelog-superamento-della-soluzione">Superamento della soluzione</h4>
+<p>Questa disposizione della privacy è stata successivamente esclusa dall&#x27;utente: il testo deve restare nella posizione originale, con sola riduzione. La <strong>1.3.2 annulla il trasferimento nel footer</strong> e mantiene la correzione dei moduli BX. La 1.3.1 rimane negli artefatti storici e non è la versione da installare per il requisito corrente.</p>
+<h3 id="changelog-1-3-0-adattamento-del-contenuto-operativo-gls">1.3.0 — adattamento del contenuto operativo GLS</h3>
+<h4 id="changelog-modifiche-rispetto-alla-1-2-1">Modifiche rispetto alla 1.2.1</h4>
+<ul>
+<li>Introdotto <code>ZplFit</code> per ridurre realmente coordinate, riquadri, font gestiti e immagini, anziché cambiare solo l&#x27;area di stampa.</li>
+<li>Aggiunte l&#x27;opzione <strong>Adatta il contenuto all&#x27;etichetta</strong> e l&#x27;impostazione <strong>Margine di sicurezza</strong>, inizialmente 2 mm nelle preferenze mancanti.</li>
+<li>Calcolo separato del fattore X/Y per il layout nativo e fattore proporzionale unico per una singola immagine completa.</li>
+<li>Gestione dei comandi osservati nei campioni: FO, GB, A0/AD/AQ, FB, BY/BC, BX ECC200 e altri comandi di controllo consentiti.</li>
+<li>Gestione GFA ASCII, compressione RLE Zebra, B64 e Z64 con verifica CRC e limiti di decompressione.</li>
+<li>Normalizzazione dell&#x27;origine del formato con LH0,0 / LS0 / LT0, senza reset, calibrazione o salvataggio permanente sulla stampante.</li>
+<li>Conservazione opaca dei dati FD/FV e rifiuto preventivo di sintassi, rotazioni o trasformazioni non gestite.</li>
+<li>Rifiuto delle riduzioni oltre il 50% e dei moduli troppo piccoli.</li>
+<li>L&#x27;etichetta di prova interna bypassa l&#x27;adattamento per misurare il supporto fisico.</li>
+<li>Estesi i metadati di acquisizione con stato di adattamento e margine.</li>
+</ul>
+<h4 id="changelog-evidenze-e-limite-emerso">Evidenze e limite emerso</h4>
+<p>La demo del portale era un raster di 792 × 1181 punti; l&#x27;etichetta operativa era ZPL nativo con riquadri fino a 808 punti. Sul supporto da 800 punti il nuovo adattamento porta i riquadri entro 784.</p>
+<p>L&#x27;utente ha confermato che il ridimensionamento corregge il taglio. È stato poi segnalato un Data Matrix troppo piccolo: in questa release il calcolo verso il basso portava BX da modulo 4 a 3. Inoltre la dicitura privacy poteva sovrapporsi al codice. I due aspetti sono stati affrontati nelle release successive.</p>
+<h3 id="changelog-1-2-1-acquisizione-esplicita-per-l-analisi-del-taglio">1.2.1 — acquisizione esplicita per l&#x27;analisi del taglio</h3>
+<h4 id="changelog-modifiche-rispetto-alla-1-2-0">Modifiche rispetto alla 1.2.0</h4>
+<ul>
+<li>Aggiunta la sezione <strong>Diagnosi stampa</strong>.</li>
+<li>Aggiunta l&#x27;acquisizione, attivata esplicitamente, del primo comando del prossimo lavoro di stampa.</li>
+<li>Memorizzazione privata di uno ZIP con <code>originale.zpl</code>, <code>preparato-per-invio.zpl</code> e <code>informazioni.json</code>.</li>
+<li>Conservazione dei byte secondo la codifica realmente usata dalla coda e dei metadati del profilo.</li>
+<li>Possibilità di esportare lo ZIP tramite selettore documenti Android e di annullare/eliminare la copia privata.</li>
+<li>Una nuova acquisizione sostituiva la precedente; i lavori ordinari non venivano acquisiti senza attivazione.</li>
+<li>Gestita la cancellazione delle scritture pendenti e l&#x27;esportazione senza trattenere il lock durante operazioni lente del provider di documenti.</li>
+<li>Acquisizione dell&#x27;originale anche quando la preparazione rifiutava lo ZPL, prima della trasmissione TCP.</li>
+</ul>
+<h4 id="changelog-scopo-e-stato-attuale">Scopo e stato attuale</h4>
+<p>La funzione serviva a distinguere il taglio dovuto al layout da altri aspetti della configurazione. Non introduceva ancora la riduzione del contenuto e non certificava una stampa fisica riuscita. Non inviava dati a servizi esterni.</p>
+<p>La funzione è stata <strong>rimossa nella 1.3.2 su richiesta dell&#x27;utente</strong>. La normale sezione Attività di stampa resta presente.</p>
+<h3 id="changelog-1-2-0-dimensioni-e-dpi-configurabili">1.2.0 — dimensioni e DPI configurabili</h3>
+<h4 id="changelog-modifiche-rispetto-alla-1-1-0">Modifiche rispetto alla 1.1.0</h4>
+<ul>
+<li>Aggiunta la sezione <strong>Formato etichette Zebra</strong>: larghezza e altezza in millimetri, anche decimali, e selezione 203/300 dpi.</li>
+<li>Impostati i valori iniziali confermati dall&#x27;utente: <strong>100 × 150 mm, 203 dpi</strong>.</li>
+<li>Conversione in punti Zebra: 8 punti/mm a 203 dpi, 12 punti/mm a 300 dpi.</li>
+<li>Aggiunti <code>LabelFormat</code> e il profilo immutabile associato a <code>BridgeConfig</code>.</li>
+<li>Aggiunta l&#x27;opzione <strong>Applica dimensioni allo ZPL</strong>: inserimento/sostituzione PW/LL per ogni formato XA/XZ.</li>
+<li>Conservazione del flag facoltativo Y/N di LL e dei campi, commenti e payload grafici gestiti.</li>
+<li>Rifiuto preventivo della sintassi incompatibile con la riscrittura; disattivando l&#x27;opzione si conserva il comando originale.</li>
+<li>Preparazione integrale della richiesta prima dell&#x27;accodamento e conservazione del profilo associato al lavoro.</li>
+<li>Aggiornata l&#x27;etichetta di prova con dimensioni, DPI e bordo a circa 2 mm dai margini.</li>
+<li>Aggiornati preferenze, interfaccia, test e controlli sul pacchetto.</li>
+</ul>
+<h4 id="changelog-limite-della-release">Limite della release</h4>
+<p>PW/LL impostavano solo l&#x27;area: non riducevano coordinate o contenuti. Per questo impostare 98 mm non poteva risolvere un modello GLS più largo della carta. La riduzione reale viene introdotta nella 1.3.0. Le distinte UTAX restavano sul percorso A4.</p>
+<h3 id="changelog-1-1-0-distinte-a4-nella-stessa-sessione-gls">1.1.0 — distinte A4 nella stessa sessione GLS</h3>
+<h4 id="changelog-modifiche-rispetto-alla-1-0-0">Modifiche rispetto alla 1.0.0</h4>
+<ul>
+<li>Aggiunto <code>A4PdfAdapter</code> per trasferire il PDF originale allo spooler Android senza conversione in ZPL.</li>
+<li>Gestione nel browser integrato di <code>/PrintPdf</code>, download HTTPS GLS, PDF blob/data e PDF salvati tramite <code>/WriteFile</code>.</li>
+<li>Aggiunti dialogo <strong>Documento GLS · stampa A4</strong>, comando <strong>Stampa su UTAX…</strong>, condivisione e elenco dei documenti A4 ricevuti.</li>
+<li>Proposta A4 nel dialogo Android; la stampante viene scelta dall&#x27;operatore nel servizio di stampa.</li>
+<li>Gestite le chiamate <code>window.print()</code> tramite conferma della pagina e preservate le finestre di stampa aperte dal sito.</li>
+<li>Sostituito il pulsante prominente <strong>Stampa A4</strong> con il menu <strong>⋮</strong>. La funzione di stampa della pagina resta come <strong>Stampa pagina visualizzata…</strong>: non genera una distinta né sostituisce la creazione del PDF GLS.</li>
+<li>Rimossa dall&#x27;interfaccia la dicitura <strong>App indipendente: utilizzabile senza Intune</strong>.</li>
+<li>Aggiunti test sul PDF, annullamento e rifiuto dei dati non validi.</li>
+</ul>
+<h4 id="changelog-distinzione-tra-browser">Distinzione tra browser</h4>
+<p>Il supporto nativo A4 riguarda il browser integrato. Il listener HTTP/HTTPS per il browser esterno continua a rispondere HTTP 501 a <code>/PrintPdf</code>. Un browser esterno può avere proprie funzioni PDF/stampa, ma non riceve automaticamente la stessa integrazione Android dell&#x27;app.</p>
+<h3 id="changelog-1-0-0-prima-release-android">1.0.0 — prima release Android</h3>
+<h4 id="changelog-funzionalita-iniziali">Funzionalità iniziali</h4>
+<ul>
+<li>App Android autonoma con configurazione di IP/nome host, alias della Zebra e porta TCP.</li>
+<li>Browser GLS integrato in modalità desktop con intercettazione delle API WLCS su localhost.</li>
+<li>Supporto fetch e XMLHttpRequest sincrono/asincrono, preservando le richieste web non locali.</li>
+<li>Riproduzione delle API di rilevamento, elenco stampanti, stampa termica e file privati.</li>
+<li>Listener locali HTTP/HTTPS configurabili, inizialmente 1412 e 1443.</li>
+<li>CA e certificato server generati per installazione; esportazione della sola CA pubblica per l&#x27;uso esterno facoltativo.</li>
+<li>Servizio foreground con notifica e comandi di apertura/arresto.</li>
+<li>Coda sequenziale con limiti, timeout, annullamento e attività dei lavori.</li>
+<li>Verifica della connessione LAN, etichetta di prova e importazione manuale ZPL/EPL.</li>
+<li>Instradamento delle rotte storiche ViaDriver/ViaSerialPort verso la Zebra LAN configurata.</li>
+<li>Archiviazione delle API WLCS in directory privata e risposta di stampa compatibile <code>&quot;&quot;</code>.</li>
+<li>Firma release stabile, controlli del pacchetto, test core/Android/JavaScript e confronto differenziale del trasporto originale.</li>
+</ul>
+<h4 id="changelog-perimetro-iniziale">Perimetro iniziale</h4>
+<p>Nessun driver Windows, nessun SDK Intune richiesto, nessun servizio cloud di stampa e nessuna conversione PDF verso la Zebra. La gestione nativa delle distinte A4 arriva con la 1.1.0; le dimensioni configurabili arrivano con la 1.2.0.</p>
+<h3 id="changelog-revisione-documentale-del-20-ottobre-2026">Revisione documentale del 20 ottobre 2026</h3>
+<p>Aggiunti manuale tecnico, changelog completo, guida operativa con caso browser esterno, registro degli hash e copia HTML consultabile offline. <strong>Nessun nuovo versionCode e nessuna modifica all&#x27;APK 1.3.2.</strong></p>
+<p>Il caso browser esterno è registrato come problema aperto: stampe iniziali riuscite, poi mancata uscita senza errore visibile sul sito, browser integrato funzionante. Non sono disponibili i corrispondenti eventi di Attività di stampa. Non vengono attribuite cause o dichiarate correzioni senza evidenza.</p></section>
+<section id="guida" aria-label="Guida operativa"><h2 id="guida-labelbridge-guida-operativa-e-browser-esterno">LabelBridge — guida operativa e browser esterno</h2>
+<p>Autore: <strong>Giovanni Lillo</strong>.</p>
+<p>Versione descritta: <strong>1.5.0</strong>. Revisione: <strong>11 dicembre 2026</strong>.</p>
+<h3 id="guida-configurazione-consigliata">Configurazione consigliata</h3>
+<p>Il browser integrato è il percorso attualmente preferibile per usare etichette Zebra e distinte A4 nella stessa sessione GLS. Nel test riferito dall&#x27;utente continua a stampare anche quando il browser esterno non produce etichette.</p>
+<ol>
+<li>Installa l&#x27;APK 1.5.0 sopra la versione precedente, senza disinstallare.</li>
+<li>Apri <strong>Mostra impostazioni</strong> e imposta IP della Zebra e porta, normalmente 9100. I pulsanti GLS sono ora in cima; usano la configurazione salvata e non salvano modifiche accidentali dei campi.</li>
+<li>Imposta <strong>100 × 150 mm</strong>, <strong>203 dpi</strong>, <strong>margine 2 mm</strong>.</li>
+<li>Attiva <strong>Applica dimensioni allo ZPL</strong> e <strong>Adatta il contenuto all&#x27;etichetta</strong>. L&#x27;aggiornamento conserva le opzioni già salvate: verifica il loro stato.</li>
+<li>Premi <strong>Salva e avvia</strong> e attendi lo stato.</li>
+<li>Esegui <strong>Verifica collegamento LAN</strong> e una prova se la configurazione è cambiata.</li>
+<li>Apri GLS nell&#x27;app; per le etichette scegli nel portale <strong>Etichettatrici ZPL → Usa LAN</strong> e conferma il dispositivo.</li>
+</ol>
+<p>La stampante riconosciuta nel portale corrisponde all&#x27;alias fornito da LabelBridge: questo non sostituisce la verifica della connessione LAN. Non serve installare un driver Zebra per il percorso ZPL/LAN dell&#x27;app.</p>
+<h3 id="guida-etichette-e-distinte">Etichette e distinte</h3>
+<p>Per le etichette usa il normale comando GLS. La privacy resta nella riga prevista dal modello e viene ridotta per liberare lo spazio prima del Data Matrix. Controlla una stampa reale e leggi entrambi i codici con il lettore usato per le spedizioni.</p>
+<p>Usa <strong>Apri GLS nell&#x27;app</strong> per etichette e distinte nella stessa sessione.</p>
+<ol>
+<li>Attendi la ricerca automatica delle stampanti di rete, oppure premi <strong>Mostra impostazioni → Stampanti per le distinte A4 → Aggiorna stampanti di rete</strong>. La ricerca dura 8 secondi.</li>
+<li>Riapri la <strong>Configurazione Distinta spedizioni</strong> in GLS per ricaricare l&#x27;elenco. Sono mostrati l&#x27;alias Zebra e i nomi effettivamente annunciati dai dispositivi via DNS-SD. Non viene aggiunto alcun modello o produttore fisso.</li>
+<li>Per la distinta scegli il nome della stampante desiderata, se rilevato, oppure <strong>Scegli stampante A4…</strong>. Questa voce è un&#x27;azione per aprire la scelta Android, non un modello di stampante.</li>
+<li>Genera la distinta PDF con il comando GLS. Una singola richiesta PDF apre il pannello di stampa Android; per più documenti usa <strong>⋮ → Documenti A4 ricevuti</strong> e confermali separatamente. Il percorso GLS <strong>Stampa in PDF</strong> resta disponibile.</li>
+<li>Nel pannello Android scegli la stampante fisica disponibile e verifica <strong>A4</strong>, copie e orientamento. Se compare il dialogo del documento nell&#x27;app, premi <strong>Scegli stampante…</strong>.</li>
+<li>Al termine torna al sito nell&#x27;app: non occorre un secondo accesso.</li>
+</ol>
+<p>La scelta finale avviene sempre nel pannello Android, anche quando in GLS hai selezionato un nome rilevato. L&#x27;app non può preselezionare quel dispositivo nel pannello di sistema. Il PDF originale viene passato al servizio Android senza modificarlo e senza inviarlo alla Zebra.</p>
+<p>La ricerca DNS-SD trova i dispositivi che annunciano i servizi IPP, IPPS o printer sulla rete raggiungibile dal tablet. Non è l&#x27;elenco completo dei servizi di stampa Android e non verifica disponibilità fisica o capacità A4. Alcuni dispositivi, reti con isolamento o stampanti aggiunte manualmente/USB possono non apparire in GLS: usa <strong>Scegli stampante A4…</strong>, poi il selettore Android. Non vengono richiesti indirizzi IP per le stampanti A4.</p>
+<p>Se il dispositivo manca anche <strong>nel pannello Android</strong>, apri <strong>Mostra impostazioni → Stampanti per le distinte A4 → Impostazioni stampa Android</strong> e verifica che il relativo servizio sia installato/attivo e che il tablet raggiunga la stampante. Sostituire la stampante non richiede modifiche al codice dell&#x27;app.</p>
+<p>I nomi rilevati sono mantenuti solo in memoria e aggiornati a ogni ricerca. Se GLS conserva la vecchia scelta della versione 1.4.0, riseleziona la destinazione: il precedente nome fisso non viene più proposto. Le rotte termiche accettano soltanto l&#x27;alias o l&#x27;host della Zebra configurata, oltre alle richieste legacy prive di nome.</p>
+<p>Nel menu <strong>⋮</strong> trovi <strong>Documenti A4 ricevuti</strong> per riaprire i PDF in cache e <strong>Condividi</strong>. Android può cancellare la cache: in quel caso rigenera la distinta dal sito. <strong>Stampa pagina visualizzata…</strong> stampa solo la pagina web attuale e non genera la distinta PDF. Il percorso nativo A4 richiede il browser integrato; il listener esterno <code>/PrintPdf</code> rimane non supportato.</p>
+<p>Il pulsante <strong>Esci</strong> nella barra del browser chiude direttamente l&#x27;interfaccia senza percorrere la cronologia. Il servizio rimane attivo. I comandi Android hanno uno sfondo scuro con icone chiare.</p>
+<p>Nel menu <strong>⋮ → Documenti A4 ricevuti</strong> puoi riaprire i documenti disponibili in cache. <strong>Stampa pagina visualizzata…</strong> stampa la pagina web corrente: non genera la distinta GLS. Per recuperare un PDF cancellato dalla cache, rigeneralo dal sito.</p>
+<h3 id="guida-cosa-e-stato-osservato-sul-browser-esterno">Cosa è stato osservato sul browser esterno</h3>
+<p>L&#x27;utente riferisce che inizialmente la stampa funziona; in seguito il sito conclude la procedura senza errori visibili ma non esce nulla dalla Zebra. Dal browser integrato, nello stesso contesto riferito, la stampa funziona. Non è stato controllato se comparissero nuovi lavori nell&#x27;app al momento del mancato invio. Browser/versione, messaggi locali e condizioni di standby non sono disponibili.</p>
+<p>Questo indirizza l&#x27;indagine al percorso esterno, ma <strong>non consente di stabilire la causa</strong>. Non è dimostrato un problema di driver o della stampante. Non è dimostrato neppure che il comando non sia arrivato all&#x27;app: serve osservare Attività di stampa durante il problema.</p>
+<h3 id="guida-quando-succede-di-nuovo-controlli-in-ordine">Quando succede di nuovo: controlli in ordine</h3>
+<ol>
+<li>Prima di riprovare, controlla se è già uscita qualche etichetta, per evitare duplicati.</li>
+<li>Apri LabelBridge e leggi <strong>stato del servizio</strong> e <strong>Attività di stampa</strong>. Annota l&#x27;orario del tentativo e l&#x27;eventuale identificativo del nuovo lavoro; non occorrono dati dei destinatari.</li>
+<li>Confronta il risultato con la tabella seguente.</li>
+<li>Per ripristinare il collegamento esterno, premi <strong>Salva e avvia</strong>, attendi <strong>Pronto · HTTP … / HTTPS …</strong>, poi torna al sito e ricarica la pagina. La prima pagina può aver verificato il servizio prima che fosse pronto.</li>
+<li>Se la produzione deve proseguire, usa il browser integrato, verificando prima eventuali lavori già in coda o etichette già stampate. Le sessioni di accesso dei due browser sono distinte: può essere necessario accedere nuovamente al sito.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th scope="col">Cosa compare nell&#x27;app</th><th scope="col">Interpretazione e passo successivo</th></tr></thead><tbody>
+<tr><td>Nessun nuovo lavoro</td><td>Non risulta un&#x27;accettazione nella coda: verificare sito, chiamata locale, listener, autorizzazione del browser o rifiuto prima dell&#x27;accodamento</td></tr>
+<tr><td>In coda, senza seguito</td><td>Verificare lavori precedenti e stato del servizio; non inviare ripetutamente la stessa spedizione</td></tr>
+<tr><td>Invio non riuscito</td><td>Verificare collegamento LAN e stato della Zebra; controllare se l&#x27;etichetta è già uscita prima del reinvio</td></tr>
+<tr><td>Inviato alla Zebra</td><td>I byte sono stati scritti; controllare stampante, supporto, linguaggio e lavoro effettivo. Non è una conferma fisica</td></tr>
+<tr><td>Servizio arrestato</td><td>Avviare da LabelBridge e attendere lo stato prima di ricaricare GLS</td></tr>
+<tr><td>Portale integrato pronto con errore HTTP o HTTPS</td><td>Il canale interno può funzionare mentre il listener esterno indicato non è disponibile; annotare l&#x27;errore e la porta</td></tr>
+</tbody></table></div>
+<p>La notifica LabelBridge attivo, da sola, non certifica che entrambi i listener siano partiti correttamente. Gli eventi sono mantenuti in memoria e possono essere persi quando il processo termina: annotali al momento del problema.</p>
+<h3 id="guida-controlli-specifici-del-browser-esterno">Controlli specifici del browser esterno</h3>
+<h4 id="guida-disponibilita-http-locale">Disponibilità HTTP locale</h4>
+<p>Con il servizio avviato, apri nello <strong>stesso browser esterno del tablet</strong>:</p>
+<pre><code>http://127.0.0.1:1412/GetInfo</code></pre>
+<p>Se hai cambiato la porta HTTP usa quella salvata. Una risposta JSON con WLCS indica che il listener HTTP risponde alla navigazione diretta. Il valore 1.5.0 identifica il protocollo emulato, non la versione dell&#x27;app.</p>
+<p>Questa prova non stampa nulla e <strong>non prova</strong> che il sito possa effettuare la richiesta cross-origin, che HTTPS funzioni o che una richiesta stampa venga accettata. Se non risponde, riavvia il servizio dall&#x27;app e ricontrolla lo stato; non è necessario modificare la Zebra.</p>
+<h4 id="guida-https-e-certificato">HTTPS e certificato</h4>
+<p>Se il portale usa HTTPS locale, va verificata separatamente la raggiungibilità di <code>https://127.0.0.1:1443/GetInfo</code>, usando la porta effettiva. Se il browser mostra un errore di fiducia del certificato, annotalo: la risposta HTTP sulla 1412 non risolve quel problema. Non usare l&#x27;esclusione indiscriminata dei controlli TLS come configurazione operativa.</p>
+<p>L&#x27;app non installa automaticamente la CA nel tablet. Il certificato locale dura circa cinque anni dalla generazione, non viene rinnovato automaticamente e non viene rigenerato a ogni stampa. Per un&#x27;installazione appena creata non ci sono elementi per attribuire il guasto riferito alla sua scadenza. Un orologio errato del tablet o un&#x27;identità cambiata sono verifiche diverse dalla normale scadenza.</p>
+<h4 id="guida-autorizzazione-alle-destinazioni-locali">Autorizzazione alle destinazioni locali</h4>
+<p>Nelle versioni del browser che la prevedono, verifica l&#x27;autorizzazione del sito GLS per l&#x27;accesso alla rete locale o al dispositivo locale. Il nome del controllo dipende dal browser/versione. Questa autorizzazione è distinta dal certificato HTTPS e dal riconoscimento della stampante nel portale. <a href="https://developer.chrome.com/blog/local-network-access">Riferimento ufficiale Chrome</a>.</p>
+<p>Non è possibile indicare quale controllo sia intervenuto nel caso segnalato senza conoscere il browser e osservare il tentativo fallito. Non modificare opzioni sperimentali del browser per tentativi.</p>
+<h4 id="guida-servizio-standby-e-rete">Servizio, standby e rete</h4>
+<p>Se il problema si presenta dopo il blocco dello schermo, una lunga inattività o una chiusura dell&#x27;app, annota questa sequenza e controlla lo stato di LabelBridge. Android può differire attività di rete/CPU durante Doze; ciò è un&#x27;ipotesi da verificare nelle relative condizioni, non una spiegazione accertata di un guasto mentre il browser è in uso. <a href="https://developer.android.com/training/monitoring-device-state/doze-standby">Documentazione Android</a>.</p>
+<p>La versione attuale non ha un ripristino periodico dei listener o un avvio automatico al riavvio del tablet. Apri LabelBridge e avvia il servizio prima del lavoro dal browser esterno. Se usi il pulsante esterno dell&#x27;app, attendere prima lo stato Pronto rende la prova più controllata.</p>
+<h3 id="guida-prova-comparativa-breve">Prova comparativa breve</h3>
+<p>Usa inizialmente un comando di prova del portale, se disponibile, per non duplicare spedizioni operative. A ogni tentativo verifica l&#x27;etichetta e il nuovo evento nell&#x27;app.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Passaggio</th><th scope="col">Browser</th><th scope="col">Condizione da annotare</th></tr></thead><tbody>
+<tr><td>1</td><td>Integrato</td><td>App avviata e Zebra raggiungibile</td></tr>
+<tr><td>2</td><td>Esterno</td><td>Stessa rete, servizio già Pronto, nome/versione browser</td></tr>
+<tr><td>3</td><td>Esterno</td><td>Dopo l&#x27;intervallo o la sequenza che ha provocato il blocco</td></tr>
+<tr><td>4</td><td>Integrato</td><td>Confronto dopo il mancato invio esterno, controllando prima la coda</td></tr>
+</tbody></table></div>
+<p>Per l&#x27;assistenza sono sufficienti: versione LabelBridge, browser/versione, Android, orario, eventuale standby o cambio rete, stato dei listener e nuove righe di Attività di stampa. Non occorre reintrodurre la sezione Diagnosi stampa, che rimane rimossa.</p>
+<h3 id="guida-manutenzione-ordinaria">Manutenzione ordinaria</h3>
+<p>Conserva un IP stabile o una prenotazione DHCP per la Zebra se disponibili nella rete. Caricamento e calibrazione del supporto si eseguono sulla stampante; l&#x27;app non li automatizza. Aggiorna senza disinstallare per mantenere impostazioni e identità locali.</p>
+<p>L&#x27;app non ha ancora una funzione di rinnovo TLS. Per l&#x27;eventuale uso HTTPS da browser esterno andrà pianificata una versione con rinnovo prima della scadenza. Il browser integrato non richiede quell&#x27;installazione di certificato e resta il percorso più semplice per etichette e distinte insieme.</p></section></main><footer>Documento autonomo consultabile offline. Registro degli artefatti: <a href="STORICO_RELEASE.json">STORICO_RELEASE.json</a>. Non contiene dati delle spedizioni o chiavi private.</footer></body></html>

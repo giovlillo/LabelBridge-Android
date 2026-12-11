@@ -1,0 +1,356 @@
+{
+  "documentation_revision": "2026-12-11",
+  "application_version": "1.5.0",
+  "historical_release_dates": "Not inferred from filesystem timestamps",
+  "apk_signing_certificate_sha256": "33cb3db220631b7bf68735a9f10964d18085fe04eeac47d0f5bdca0b796e7ae6",
+  "releases": [
+    {
+      "version": "1.0.0",
+      "version_code": 1,
+      "source_file_count": 47,
+      "apk": {
+        "file": "LabelBridge-1.0.0.apk",
+        "sha256": "2f5d892ada8f2c8138d5533da6279d3678b3769499ac47d7c9471b7b155f8329",
+        "bytes": 5456346
+      },
+      "sources": {
+        "file": "LabelBridge-1.0.0-sorgenti.zip",
+        "sha256": "ca77bf2377bd5c749d23256a280b6c274442c2c5053f7975da92fd872bfbccba",
+        "bytes": 97728
+      },
+      "source_changes_from_previous_release": {
+        "added": [
+          ".gitignore",
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/AndroidManifest.xml",
+          "app/src/main/assets/wlcs-bridge.js",
+          "app/src/main/java/it/labelbridge/android/AppRuntime.java",
+          "app/src/main/java/it/labelbridge/android/BridgeApplication.java",
+          "app/src/main/java/it/labelbridge/android/BridgeService.java",
+          "app/src/main/java/it/labelbridge/android/BrowserActivity.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/main/java/it/labelbridge/android/PrinterQueue.java",
+          "app/src/main/java/it/labelbridge/android/SettingsStore.java",
+          "app/src/main/java/it/labelbridge/android/TlsIdentity.java",
+          "app/src/main/res/drawable/ic_label.xml",
+          "app/src/main/res/values/styles.xml",
+          "app/src/main/res/xml/file_paths.xml",
+          "app/src/main/res/xml/network_security_config.xml",
+          "app/src/test/java/it/labelbridge/android/AppTest.java",
+          "build.gradle",
+          "build_app.py",
+          "core/README.md",
+          "core/build.gradle",
+          "core/src/main/java/local/wlcs/ApiResponse.java",
+          "core/src/main/java/local/wlcs/BridgeApi.java",
+          "core/src/main/java/local/wlcs/BridgeConfig.java",
+          "core/src/main/java/local/wlcs/LanPrinter.java",
+          "core/src/main/java/local/wlcs/LocalHttpServer.java",
+          "core/src/main/java/local/wlcs/NetworkPrintRequest.java",
+          "core/src/main/java/local/wlcs/OriginPolicy.java",
+          "core/src/main/java/local/wlcs/PrivateFiles.java",
+          "core/src/main/java/local/wlcs/TcpTransport.java",
+          "core/src/test/java/local/wlcs/BridgeApiTest.java",
+          "core/src/test/java/local/wlcs/LanPrinterTest.java",
+          "core/src/test/java/local/wlcs/TcpTransportTest.java",
+          "core/test-logback.xml",
+          "core/verify.py",
+          "gradle.properties",
+          "gradle/wrapper/gradle-wrapper.jar",
+          "gradle/wrapper/gradle-wrapper.properties",
+          "gradlew",
+          "gradlew.bat",
+          "package_app.py",
+          "settings.gradle",
+          "setup_local_sdk.py",
+          "setup_signing.py",
+          "tests/bridge-js.test.cjs"
+        ],
+        "modified": [],
+        "removed": []
+      }
+    },
+    {
+      "version": "1.1.0",
+      "version_code": 2,
+      "source_file_count": 48,
+      "apk": {
+        "file": "LabelBridge-1.1.0.apk",
+        "sha256": "0d286e8fb7f7a4038eff1c92eaae6487c60a66ee72074e2319e41e7251c91315",
+        "bytes": 5462254
+      },
+      "sources": {
+        "file": "LabelBridge-1.1.0-sorgenti.zip",
+        "sha256": "66d76ec0c562e038a9007b1ae063a94cf0fa764cda51efb36b4976342fcb2579",
+        "bytes": 105154
+      },
+      "source_changes_from_previous_release": {
+        "added": [
+          "app/src/main/java/it/labelbridge/android/A4PdfAdapter.java"
+        ],
+        "modified": [
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/assets/wlcs-bridge.js",
+          "app/src/main/java/it/labelbridge/android/BrowserActivity.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/test/java/it/labelbridge/android/AppTest.java",
+          "build_app.py",
+          "core/src/main/java/local/wlcs/BridgeApi.java",
+          "gradle/wrapper/gradle-wrapper.properties",
+          "package_app.py",
+          "tests/bridge-js.test.cjs"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "version": "1.2.0",
+      "version_code": 3,
+      "source_file_count": 50,
+      "apk": {
+        "file": "LabelBridge-1.2.0.apk",
+        "sha256": "95d24e72d948a355f50bb63624ab31468ae4b7d7a8d0f3adebb923a619ef8b85",
+        "bytes": 5463698
+      },
+      "sources": {
+        "file": "LabelBridge-1.2.0-sorgenti.zip",
+        "sha256": "e0e69d9b6917f719a63bc3e35f939d4c02e1dc226065ff252882557fc9ef1613",
+        "bytes": 112801
+      },
+      "source_changes_from_previous_release": {
+        "added": [
+          "core/src/main/java/local/wlcs/LabelFormat.java",
+          "core/src/test/java/local/wlcs/LabelFormatTest.java"
+        ],
+        "modified": [
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/java/it/labelbridge/android/AppRuntime.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/main/java/it/labelbridge/android/PrinterQueue.java",
+          "app/src/main/java/it/labelbridge/android/SettingsStore.java",
+          "app/src/test/java/it/labelbridge/android/AppTest.java",
+          "core/src/main/java/local/wlcs/BridgeConfig.java",
+          "package_app.py"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "version": "1.2.1",
+      "version_code": 4,
+      "source_file_count": 52,
+      "apk": {
+        "file": "LabelBridge-1.2.1.apk",
+        "sha256": "f795abceb3517f68922540acbc38f9fc572732a69cac4babdeb94403b92e4ce2",
+        "bytes": 5467142
+      },
+      "sources": {
+        "file": "LabelBridge-1.2.1-sorgenti.zip",
+        "sha256": "a9e5c8f61f812134e9b36ad3ee69cd6cc7e156c1913826f0f5d7c5a36c37fc5f",
+        "bytes": 119045
+      },
+      "source_changes_from_previous_release": {
+        "added": [
+          "app/src/main/java/it/labelbridge/android/PrintCapture.java",
+          "app/src/test/java/it/labelbridge/android/PrintCaptureTest.java"
+        ],
+        "modified": [
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/java/it/labelbridge/android/AppRuntime.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/main/java/it/labelbridge/android/PrinterQueue.java",
+          "package_app.py"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "version": "1.3.0",
+      "version_code": 5,
+      "source_file_count": 54,
+      "apk": {
+        "file": "LabelBridge-1.3.0.apk",
+        "sha256": "2b33ecfd23e8832ff8722c4afc81f822fc7f0e023c955ccbd3a7cb2dd0b0de1c",
+        "bytes": 5472966
+      },
+      "sources": {
+        "file": "LabelBridge-1.3.0-sorgenti.zip",
+        "sha256": "79476bc0758e1feedcb082e9615d21141d3159e49b8d8c0c6989081763d0c11a",
+        "bytes": 127687
+      },
+      "source_changes_from_previous_release": {
+        "added": [
+          "core/src/main/java/local/wlcs/ZplFit.java",
+          "core/src/test/java/local/wlcs/ZplFitTest.java"
+        ],
+        "modified": [
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/java/it/labelbridge/android/AppRuntime.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/main/java/it/labelbridge/android/PrintCapture.java",
+          "app/src/main/java/it/labelbridge/android/SettingsStore.java",
+          "app/src/test/java/it/labelbridge/android/AppTest.java",
+          "core/src/main/java/local/wlcs/LabelFormat.java",
+          "package_app.py"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "version": "1.3.1",
+      "version_code": 6,
+      "source_file_count": 54,
+      "apk": {
+        "file": "LabelBridge-1.3.1.apk",
+        "sha256": "47c784ca8afa76b01dcf7924ed7da84ddb4b90a75f08033bf7482290e9002501",
+        "bytes": 5473774
+      },
+      "sources": {
+        "file": "LabelBridge-1.3.1-sorgenti.zip",
+        "sha256": "6532db88e5dc78286317a069a3b41d981ff5feb8c7ec692042dc0dba80a2fcbb",
+        "bytes": 129905
+      },
+      "source_changes_from_previous_release": {
+        "added": [],
+        "modified": [
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "core/src/main/java/local/wlcs/ZplFit.java",
+          "core/src/test/java/local/wlcs/ZplFitTest.java",
+          "package_app.py"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "version": "1.3.2",
+      "version_code": 7,
+      "source_file_count": 52,
+      "apk": {
+        "file": "LabelBridge-1.3.2.apk",
+        "sha256": "505df4c6694a349d3c91d92c07f4c5f9f0f9aa0d7ed1f2903e1bf8cf240da08f",
+        "bytes": 5470622
+      },
+      "sources": {
+        "file": "LabelBridge-1.3.2-sorgenti.zip",
+        "sha256": "c8e41d12df1ccdc68233c6ebb16204accb97aa6622f42f7c4421e3bf73f50da2",
+        "bytes": 125052
+      },
+      "source_changes_from_previous_release": {
+        "added": [],
+        "modified": [
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/java/it/labelbridge/android/AppRuntime.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/main/java/it/labelbridge/android/PrinterQueue.java",
+          "app/src/test/java/it/labelbridge/android/AppTest.java",
+          "core/src/main/java/local/wlcs/ZplFit.java",
+          "core/src/test/java/local/wlcs/ZplFitTest.java",
+          "package_app.py"
+        ],
+        "removed": [
+          "app/src/main/java/it/labelbridge/android/PrintCapture.java",
+          "app/src/test/java/it/labelbridge/android/PrintCaptureTest.java"
+        ]
+      }
+    },
+    {
+      "version": "1.4.0",
+      "version_code": 8,
+      "source_file_count": 58,
+      "apk": {
+        "file": "LabelBridge-1.4.0.apk",
+        "sha256": "65e8bf68a5973dbd4863d9b14a6fae60175d3de2cb9c91459e018c1a1ac263d2",
+        "bytes": 5473162
+      },
+      "sources": {
+        "file": "LabelBridge-1.4.0-sorgenti.zip",
+        "sha256": "423ee1f0f05d562d36977aa5c3d50940cfb4198f233a4b7c9096b3dd1594e298",
+        "bytes": 139554
+      },
+      "source_changes_from_previous_release": {
+        "added": [
+          "CHANGELOG.md",
+          "app/src/main/java/it/labelbridge/android/A4PrintRequest.java",
+          "app/src/main/java/it/labelbridge/android/SystemBars.java",
+          "app/src/main/res/values/ids.xml",
+          "app/src/test/java/it/labelbridge/android/A4PrintRequestTest.java",
+          "app/src/test/java/it/labelbridge/android/OperatorFlowTest.java"
+        ],
+        "modified": [
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/java/it/labelbridge/android/BrowserActivity.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/main/res/values/styles.xml",
+          "core/src/main/java/local/wlcs/BridgeApi.java",
+          "core/src/main/java/local/wlcs/BridgeConfig.java",
+          "core/src/test/java/local/wlcs/BridgeApiTest.java",
+          "package_app.py"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "version": "1.5.0",
+      "version_code": 9,
+      "source_file_count": 59,
+      "apk": {
+        "file": "LabelBridge-1.5.0.apk",
+        "sha256": "ff749a51b68b73857cae3ae761d07ed908d3ffc112efb9adf9b7ba1f395ffec1",
+        "bytes": 5479054
+      },
+      "sources": {
+        "file": "LabelBridge-1.5.0-sorgenti.zip",
+        "sha256": "cd95e8c66edb4240f553319e946308b65dac42b05d5085752f1a6a18d5a01b9b",
+        "bytes": 142653
+      },
+      "source_changes_from_previous_release": {
+        "added": [
+          "app/src/main/java/it/labelbridge/android/NetworkPrinters.java",
+          "app/src/test/java/it/labelbridge/android/NetworkPrintersTest.java",
+          "core/src/main/java/local/wlcs/PrinterNames.java",
+          "core/src/test/java/local/wlcs/PrinterNamesTest.java"
+        ],
+        "modified": [
+          ".gitignore",
+          "CHANGELOG.md",
+          "ISTRUZIONI.md",
+          "README.md",
+          "app/build.gradle",
+          "app/src/main/java/it/labelbridge/android/A4PrintRequest.java",
+          "app/src/main/java/it/labelbridge/android/AppRuntime.java",
+          "app/src/main/java/it/labelbridge/android/BrowserActivity.java",
+          "app/src/main/java/it/labelbridge/android/MainActivity.java",
+          "app/src/test/java/it/labelbridge/android/A4PrintRequestTest.java",
+          "app/src/test/java/it/labelbridge/android/OperatorFlowTest.java",
+          "core/README.md",
+          "core/src/main/java/local/wlcs/BridgeApi.java",
+          "core/src/main/java/local/wlcs/BridgeConfig.java",
+          "core/src/test/java/local/wlcs/BridgeApiTest.java",
+          "gradle/wrapper/gradle-wrapper.properties",
+          "package_app.py"
+        ],
+        "removed": [
+          "core/src/test/java/local/wlcs/LanPrinterTest.java",
+          "core/test-logback.xml",
+          "core/verify.py"
+        ]
+      }
+    }
+  ]
+}
