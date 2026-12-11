@@ -2,7 +2,7 @@
 
 © 2026 Giovanni Lillo. Tutti i diritti riservati sul codice originale e sulla documentazione di LabelBridge, salvo diverse indicazioni nei singoli file.
 
-La repository è privata. La sua disponibilità agli utenti autorizzati non introduce una licenza open source.
+La repository è pubblicamente consultabile. La pubblicazione non introduce una licenza open source.
 
 Il progetto utilizza componenti di terze parti, tra cui AndroidX, Gson, Bouncy Castle, Gradle, JUnit e Robolectric. I rispettivi diritti, avvisi e condizioni di licenza rimangono applicabili. Le dipendenze dichiarate sono consultabili nei file Gradle dei moduli.
 

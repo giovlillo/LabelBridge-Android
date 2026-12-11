@@ -30,7 +30,7 @@ LabelBridge nasce per portare questo flusso di lavoro sul tablet. L'app collega 
 
 ## Installazione e primo utilizzo
 
-Scaricare **LabelBridge-1.5.0.apk** dalla [release v1.5.0](https://github.com/giovlillo/LabelBridge-Android/releases/tag/v1.5.0). La repository e i relativi download sono privati e richiedono un account autorizzato.
+Scaricare **LabelBridge-1.5.0.apk** dalla [release v1.5.0](https://github.com/giovlillo/LabelBridge-Android/releases/tag/v1.5.0). La repository e i pacchetti di release sono pubblicamente accessibili.
 
 1. Installare l'APK sul dispositivo Android. Per aggiornare un'installazione esistente, installarlo sopra la versione precedente senza disinstallare l'app.
 2. Collegare il tablet a una rete che raggiunga la stampante Zebra.
